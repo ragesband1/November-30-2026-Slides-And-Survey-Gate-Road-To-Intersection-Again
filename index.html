@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thesis Capstone Project 2 — Factors Influencing Students Using Illustration and Design</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron & Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#05070f',
+              card: '#0b1021',
+              cyan: '#00f5ff',
+              pink: '#ff007f',
+              purple: '#9d4edd',
+              green: '#00ff9d',
+              amber: '#ffb703',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Dark Cyberpunk Styling */
+    body {
+      background-color: #05070f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+      user-select: none; /* Anti-copy protection */
+      -webkit-user-select: none;
+    }
+
+    /* Animated Cyberpunk Grid Background */
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(0, 245, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(157, 78, 221, 0.06) 1px, transparent 1px);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 44px 44px; }
+    }
+
+    /* Neon Glow Utilities */
+    .neon-cyan-box {
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.35), inset 0 0 12px rgba(0, 245, 255, 0.12);
+      border: 1px solid rgba(0, 245, 255, 0.55);
+    }
+
+    .neon-pink-box {
+      box-shadow: 0 0 20px rgba(255, 0, 127, 0.4), inset 0 0 12px rgba(255, 0, 127, 0.12);
+      border: 1px solid rgba(255, 0, 127, 0.6);
+    }
+
+    .neon-green-box {
+      box-shadow: 0 0 25px rgba(0, 255, 157, 0.45), inset 0 0 15px rgba(0, 255, 157, 0.15);
+      border: 1px solid rgba(0, 255, 157, 0.7);
+    }
+
+    .neon-text-cyan {
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.8), 0 0 24px rgba(0, 245, 255, 0.4);
+    }
+
+    .neon-text-pink {
+      text-shadow: 0 0 10px rgba(255, 0, 127, 0.8), 0 0 24px rgba(255, 0, 127, 0.4);
+    }
+
+    /* 2-Second Ease Neon Glow Hover Buttons */
+    .neon-glow-btn-2s {
+      transition: transform 0.35s ease, box-shadow 2s ease, background-color 2s ease, border-color 2s ease, color 2s ease;
+    }
+    .neon-glow-btn-2s:hover:not(:disabled) {
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.9), 0 0 56px rgba(255, 0, 127, 0.65), inset 0 0 16px rgba(0, 245, 255, 0.35);
+    }
+
+    /* Neon Carousel Arrows */
+    .neon-arrow {
+      transition: all 0.35s ease, box-shadow 2s ease;
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.45), inset 0 0 10px rgba(0, 245, 255, 0.25);
+    }
+    .neon-arrow:hover:not(:disabled) {
+      transform: scale(1.1);
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.95), 0 0 56px rgba(255, 0, 127, 0.65);
+      background-color: rgba(0, 245, 255, 0.2);
+    }
+    .neon-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Cannonball Projectile Animation inside Modal */
+    @keyframes cannonballLaunch {
+      0% {
+        transform: translate(-180px, 90px) scale(0.5);
+        opacity: 1;
+      }
+      65% {
+        transform: translate(140px, -40px) scale(1.25);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(340px, -110px) scale(1.8);
+        opacity: 0;
+      }
+    }
+    .cannonball-anim-active {
+      animation: cannonballLaunch 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .neon-arrow:hover:not(:disabled) {
+      transform: scale(1.1);
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.9), 0 0 45px rgba(255, 0, 127, 0.5);
+      background-color: rgba(0, 245, 255, 0.2);
+    }
+    .neon-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* 5-Second Ease Fade Animation for Modal Dialog Box */
+    #slideModalBackdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 5s ease, backdrop-filter 5s ease;
+    }
+    #slideModalBackdrop.modal-open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.45s ease, backdrop-filter 0.45s ease;
+    }
+    #slideModalBackdrop.modal-closing-5s {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 5s ease, backdrop-filter 5s ease;
+    }
+
+    #slideModalCard {
+      transform: scale(0.92) translateY(16px);
+      opacity: 0;
+      box-shadow: 0 0 45px rgba(0, 245, 255, 0.55), 0 0 90px rgba(157, 78, 221, 0.35);
+      transition: transform 5s ease, opacity 5s ease, box-shadow 5s ease;
+    }
+    #slideModalBackdrop.modal-open #slideModalCard {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    #slideModalBackdrop.modal-closing-5s #slideModalCard {
+      transform: scale(0.82) translateY(-24px);
+      opacity: 0;
+      box-shadow: 0 0 80px rgba(255, 0, 127, 0.9), 0 0 120px rgba(0, 245, 255, 0.8);
+      transition: transform 5s ease, opacity 5s ease, box-shadow 5s ease;
+    }
+
+    /* 3D / VR Perspective Stage */
+    .vr-perspective-wrapper {
+      perspective: 1200px;
+    }
+    .vr-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+    .vr-layer-pop {
+      transform: translateZ(32px);
+    }
+
+    /* VR Stereoscopic Split Mode */
+    .vr-split-active {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Scanline Overlay */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5ff, #9d4edd);
+      border-radius: 9999px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+  <!-- TOP SECURITY / ANTI-SHARE / ANTI-HACK BANNER -->
+  <div class="no-print bg-gradient-to-r from-rose-950 via-purple-950 to-slate-950 border-b border-pink-500/50 px-4 py-2 text-xs sm:text-sm font-mono flex flex-wrap items-center justify-between gap-2 z-50">
+    <div class="flex items-center gap-2 text-pink-300 font-semibold tracking-wide">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
+      <span>RESTRICTED THESIS PORTAL — DO NOT SHARE URL, HACK, OR DELETE WITHOUT ADMIN PASSWORD</span>
+    </div>
+    <div class="flex items-center gap-3 text-cyan-300 text-xs">
+      <span id="liveClock" class="bg-black/50 px-2.5 py-1 rounded border border-cyan-500/30">SYNCING CLOCK...</span>
+      <span id="autoSaveBadge" class="bg-emerald-950/80 text-emerald-300 px-2.5 py-1 rounded border border-emerald-500/40 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        OFFLINE AUTO-SAVE: ACTIVE
+      </span>
+    </div>
+  </div>
+
+  <!-- RESPONSIVE CYBERPUNK NAVBAR -->
+  <header class="no-print sticky top-0 z-40 bg-[#05070f]/90 backdrop-blur-xl border-b border-cyan-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/30">
+            <div class="w-full h-full bg-[#05070f] rounded-[10px] flex items-center justify-center font-display font-black text-cyan-400 text-lg">
+              T2
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-sm sm:text-base tracking-wider text-white group-hover:text-cyan-300 transition">
+              CAPSTONE <span class="text-cyan-400">PROJECT 2</span>
+            </span>
+            <p class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">LPU-MANILA • ANTI-CHEAT AI</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-xs font-mono">
+          <a href="#hero" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10 transition">HERO</a>
+          <a href="#slidesSection" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10 transition">SLIDES (1-5)</a>
+          <a href="#vrStageSection" class="px-3 py-2 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10 transition">3D / VR STAGE</a>
+          <a href="#surveyGateSection" class="px-3 py-2 rounded-lg text-slate-300 hover:text-pink-300 hover:bg-pink-500/10 transition">SURVEY GATE</a>
+          <a href="#historySection" class="px-3 py-2 rounded-lg text-slate-300 hover:text-emerald-300 hover:bg-emerald-500/10 transition">EXPORTS & HISTORY</a>
+        </nav>
+
+        <!-- Audio / AI Voice / Mobile Controls -->
+        <div class="flex items-center gap-2">
+          <button id="toggleVoiceBtn" onclick="toggleAIVoice()" title="Toggle AI Voice Narrator"
+            class="px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-cyan-950/70 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/20 transition flex items-center gap-1.5">
+            <span id="voiceIcon">🎙️</span>
+            <span class="hidden sm:inline" id="voiceBtnText">AI VOICE: ON</span>
+          </button>
+
+          <button id="toggleMusicBtn" onclick="toggleBgMusic()" title="Toggle Synthwave Ambient Music"
+            class="neon-glow-btn-2s px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-purple-950/70 text-purple-300 border border-purple-500/40 hover:bg-purple-500/20 transition flex items-center gap-1.5">
+            <span id="musicIcon">🎵</span>
+            <span class="hidden sm:inline" id="musicBtnText">MUSIC: OFF</span>
+          </button>
+
+          <button id="copySourceBtn" onclick="copyFullSourceCode()" title="Copy Full Single-File Source Code"
+            class="neon-glow-btn-2s px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/20 transition flex items-center gap-1.5">
+            <span>📋</span>
+            <span class="hidden lg:inline">COPY CODE</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-slate-700 text-slate-300 hover:text-cyan-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 space-y-1 font-mono text-xs">
+        <a href="#hero" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-cyan-500/10 hover:text-cyan-300">01 // HERO OVERVIEW</a>
+        <a href="#slidesSection" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-cyan-500/10 hover:text-cyan-300">02 // SEQUENTIAL SLIDES (NO SKIPS)</a>
+        <a href="#vrStageSection" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-cyan-500/10 hover:text-cyan-300">03 // INTERACTIVE 3D / VR STAGE</a>
+        <a href="#surveyGateSection" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-pink-500/10 hover:text-pink-300">04 // LOCKED SURVEY GATE</a>
+        <a href="#historySection" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-300">05 // OFFLINE EXPORTS & HISTORY</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-cyan-500/20 overflow-hidden">
+      <!-- Decorative Glow Orbs -->
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/2 -right-24 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span>THESIS CAPSTONE PROJECT 2 • LYCEUM OF THE PHILIPPINES UNIVERSITY - MANILA</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+            FACTORS INFLUENCING STUDENTS USING <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 neon-text-cyan">ILLUSTRATION & DESIGN</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            An interactive, AI-monitored Thesis Presentation & Respondent Verification System by <strong class="text-cyan-300">Ian Patrick Batungbacal</strong>. Respondents must sequentially complete all 5 core thesis infographics (<code class="text-pink-400">Introduction</code>, <code class="text-pink-400">Rationale</code>, <code class="text-pink-400">Objectives</code>, <code class="text-pink-400">Theoretical Framework</code>, and <code class="text-pink-400">Conceptual Framework</code>) before the Survey Gate unlocks.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#slidesSection" onclick="playNeonClick(); speakAI('Welcome to Thesis Capstone Project 2. Please view all five slides in strict sequential order to unlock the Survey Gate.')"
+              class="px-6 py-3.5 rounded-2xl font-display font-bold text-sm tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 text-black hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/40 transition transform hover:-translate-y-0.5">
+              START SEQUENTIAL VIEWING →
+            </a>
+
+            <button onclick="openSlideModal(currentSlideIndex)"
+              class="px-6 py-3.5 rounded-2xl font-mono font-semibold text-sm bg-slate-900/90 text-cyan-300 border border-cyan-500/50 hover:bg-cyan-950/60 transition">
+              OPEN DIALOG PREVIEW
+            </button>
+          </div>
+
+          <!-- Progress Status Bar -->
+          <div class="bg-[#0b1021]/90 p-4 rounded-2xl border border-slate-800 space-y-2 max-w-xl">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">AI SEQUENTIAL VERIFICATION PROGRESS</span>
+              <span id="heroProgressLabel" class="text-cyan-400 font-bold">0 / 5 SLIDES VERIFIED (0%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-700">
+              <div id="heroProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <p id="aiStatusBanner" class="text-xs font-mono text-amber-300 flex items-center gap-2">
+              <span>🛡️ AI GUARDIAN:</span>
+              <span>Strict No-Skip Protocol Active. Read Slide 1 first.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Hero Interactive 3D / VR Card -->
+        <div class="lg:col-span-5 vr-perspective-wrapper">
+          <div id="hero3dCard" class="vr-tilt-card rounded-3xl bg-gradient-to-br from-[#0e1630] to-[#070b19] p-6 neon-cyan-box relative overflow-hidden">
+            <div class="scanlines absolute inset-0 pointer-events-none opacity-30"></div>
+            <div class="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-4">
+              <span class="font-mono text-xs text-cyan-400">AI TELEMETRY // 3D HUD</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-pink-500/20 text-pink-300 border border-pink-500/40">ANTI-CHEAT ENABLED</span>
+            </div>
+
+            <div class="space-y-3 vr-layer-pop">
+              <div class="p-3.5 rounded-xl bg-black/50 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-mono text-slate-400">RESEARCHER</p>
+                  <p class="font-semibold text-white">Ian Patrick Batungbacal</p>
+                </div>
+                <span class="text-2xl">🎓</span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-black/50 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-mono text-slate-400">TARGET SURVEY PORTAL</p>
+                  <p class="font-mono text-xs text-pink-400 truncate max-w-[210px]">survey-vault-timeline.lovable.app</p>
+                </div>
+                <span id="heroGateBadge" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-950 text-rose-400 border border-rose-500/40">
+                  LOCKED 🔒
+                </span>
+              </div>
+
+              <div class="grid grid-cols-5 gap-1.5 pt-2" id="miniStepIndicators">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STRICT SEQUENTIAL SLIDES CAROUSEL (NO SKIPS ALLOWED) -->
+    <section id="slidesSection" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs text-cyan-400 tracking-widest uppercase">MANDATORY SEQUENTIAL MODULE • NO SKIPS ALLOWED</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
+            THESIS INFOGRAPHIC <span class="text-cyan-400">SLIDES CAROUSEL</span>
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">
+            View each slide in exact order (1 → 2 → 3 → 4 → 5). Click any active slide to launch the Neon Dialog Box (click outside the dialog for a 5-second ease fade + cannonball sound effect).
+          </p>
+        </div>
+
+        <!-- Optional Local Image Folder Loader / Reset Button -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="neon-glow-btn-2s cursor-pointer px-3 py-2 rounded-xl font-mono text-xs bg-purple-950/70 text-purple-200 border border-purple-500/40 hover:bg-purple-500/20 transition">
+            <span>🖼️ LOAD SLIDE PNGs</span>
+            <input id="localSlideFilesInput" type="file" accept="image/*" multiple class="hidden" onchange="handleLocalSlideUpload(event)" />
+          </label>
+          <span id="dwellTimerBadge" class="px-3 py-2 rounded-xl font-mono text-xs bg-cyan-950/70 text-cyan-300 border border-cyan-500/40">
+            ⏱️ AI SCAN: READY
+          </span>
+          <button onclick="resetProgressWithWarning()" class="neon-glow-btn-2s px-3 py-2 rounded-xl font-mono text-xs bg-slate-900 text-slate-400 border border-slate-700 hover:text-rose-400 hover:border-rose-500/40 transition">
+            RESET VIEWING
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide Stepper Pills (Strict Sequential Enforcement) -->
+      <div id="slideStepperBar" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Main Carousel Stage with Neon Previous & Next Arrows -->
+      <div class="relative flex items-center gap-2 sm:gap-5">
+        <!-- Neon Previous Arrow -->
+        <button id="prevSlideBtn" onclick="navigateSlide(-1)" aria-label="Previous Slide"
+          class="neon-arrow shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0b1021] border border-cyan-400 text-cyan-300 flex items-center justify-center text-2xl font-bold z-20">
+          ❮
+        </button>
+
+        <!-- Active Slide Viewport Card -->
+        <div id="carouselViewport"
+          onclick="openSlideModal(currentSlideIndex)"
+          class="flex-grow rounded-3xl bg-[#0b1021] neon-cyan-box p-4 sm:p-8 cursor-pointer group relative overflow-hidden transition-all duration-500 hover:border-pink-500/70">
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-3">
+              <span id="slideNumberBadge" class="px-3 py-1 rounded-lg font-display font-bold text-xs bg-cyan-500 text-black">
+                SLIDE 01 / 05
+              </span>
+              <span id="slideFileBadge" class="font-mono text-xs text-pink-400 bg-pink-950/40 px-2.5 py-1 rounded border border-pink-500/30">
+                introduction.png
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="slideVerificationPill" class="px-3 py-1 rounded-full font-mono text-xs bg-amber-950/70 text-amber-300 border border-amber-500/40">
+                SCANNING SLIDE...
+              </span>
+              <span class="text-xs font-mono text-cyan-300 group-hover:underline">
+                🔍 CLICK TO EXPAND DIALOG
+              </span>
+            </div>
+          </div>
+
+          <!-- Slide Visual Container: Loads actual PNG file if present in directory, with rich infographic fallback -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[260px] sm:min-h-[340px] flex items-center justify-center">
+              <!-- Actual PNG Image Element (introduction.png, rationale.png, objectives.png, theoretical framework.png, conceptual framework.png) -->
+              <img id="activeSlideImage" src="introduction.png" alt="Thesis Slide"
+                class="w-full h-full object-contain max-h-[380px] z-10 relative transition-transform duration-500 group-hover:scale-[1.02]"
+                onerror="this.style.display='none'; document.getElementById('slideFallbackGraphic').classList.remove('hidden');" />
+
+              <!-- Rich Cyberpunk Infographic Fallback if local PNG file is not yet placed alongside index.html -->
+              <div id="slideFallbackGraphic" class="hidden w-full h-full p-6 flex flex-col justify-between bg-gradient-to-br from-[#090d1f] via-[#101836] to-[#1a0b2e]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono text-cyan-400">INFOGRAPHIC RENDER // LPU-MANILA</span>
+                  <span id="fallbackFileTag" class="text-xs font-mono text-pink-400">introduction.png</span>
+                </div>
+                <div id="fallbackSvgContainer" class="my-4 flex items-center justify-center">
+                  <!-- Dynamic SVG diagram injected per slide -->
+                </div>
+                <div class="text-xs font-mono text-slate-400 flex justify-between border-t border-slate-800 pt-2">
+                  <span>CAPSTONE PROJECT 2</span>
+                  <span>VERIFIED ACADEMIC VISUAL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Key Takeaways & AI Voice Readout -->
+            <div class="lg:col-span-5 space-y-4">
+              <h3 id="activeSlideTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">
+                INTRODUCTION
+              </h3>
+              <p id="activeSlideSubtitle" class="text-xs font-mono text-cyan-400 uppercase tracking-wider">
+                CONTEXT & BACKGROUND OF ILLUSTRATION AND DESIGN ADOPTION
+              </p>
+              <p id="activeSlideSummary" class="text-slate-300 text-sm leading-relaxed">
+                Loading slide content...
+              </p>
+              <ul id="activeSlideBullets" class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
+                <!-- Populated by JS -->
+              </ul>
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button type="button" onclick="event.stopPropagation(); narrateCurrentSlide();"
+                  class="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 hover:bg-cyan-500/30 font-mono text-xs flex items-center gap-2 transition">
+                  <span>🔊</span> AI READ SLIDE ALOUD
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neon Next Arrow -->
+        <button id="nextSlideBtn" onclick="navigateSlide(1)" aria-label="Next Slide"
+          class="neon-arrow shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0b1021] border border-cyan-400 text-cyan-300 flex items-center justify-center text-2xl font-bold z-20">
+          ❯
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 3D / VR IMMERSIVE CONCEPT STAGE -->
+    <section id="vrStageSection" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/80">
+      <div class="rounded-3xl bg-[#0b1021]/90 border border-purple-500/40 p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-purple-400 uppercase tracking-widest">INTERACTIVE DEVELOPMENT // 3D & VR VIEWPORT</span>
+            <h2 class="font-display text-2xl font-bold text-white mt-1">
+              3D / VR CONCEPTUAL & THEORETICAL <span class="text-purple-400">HOLOGRAM STAGE</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="vrSplitToggleBtn" onclick="toggleVRSplitMode()"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-purple-600/30 text-purple-200 border border-purple-400/50 hover:bg-purple-600/50 transition">
+              🥽 TOGGLE VR STEREOSCOPIC MODE
+            </button>
+          </div>
+        </div>
+
+        <div id="vrStageContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Node 1: TAM & Aesthetic Factors -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/30 hover:border-cyan-400 transition group">
+            <div class="text-cyan-400 font-mono text-xs mb-2">NODE 01 // INPUT FACTORS</div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Creative & Technological Drivers</h3>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Evaluates perceived usefulness, ease of use of digital illustration suites (Adobe Illustrator, Procreate, Clip Studio), and peer/academic influence among LPU-Manila students.
+            </p>
+          </div>
+
+          <!-- Node 2: Process -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-purple-500/30 hover:border-purple-400 transition group">
+            <div class="text-purple-400 font-mono text-xs mb-2">NODE 02 // AI VALIDATED PROCESS</div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Sequential Respondent Filtering</h3>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Ensures 100% of survey respondents comprehend the thesis context before answering the quantitative instrument—eliminating random clicking and speed-cheating.
+            </p>
+          </div>
+
+          <!-- Node 3: Output -->
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-pink-500/30 hover:border-pink-400 transition group">
+            <div class="text-pink-400 font-mono text-xs mb-2">NODE 03 // CAPSTONE OUTPUT</div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Design Curriculum Enhancement</h3>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Produces empirical recommendations for multimedia arts instruction, software lab provisioning, and student portfolio readiness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SURVEY GATE SECTION (LOCKED UNTIL ALL 5 SLIDES ARE VIEWED IN SEQUENCE) -->
+    <section id="surveyGateSection" class="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div id="surveyGateCard" class="rounded-3xl bg-[#0b1021] neon-pink-box p-8 sm:p-12 text-center relative overflow-hidden transition-all duration-700">
+        <div class="max-w-2xl mx-auto space-y-6 relative z-10">
+          <div id="gateLockIcon" class="w-20 h-20 mx-auto rounded-2xl bg-rose-950/80 border border-rose-500/60 flex items-center justify-center text-4xl shadow-lg shadow-rose-500/30">
+            🔒
+          </div>
+
+          <div class="space-y-2">
+            <span id="gateStatusTag" class="inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50">
+              ACCESS DENIED — ANTI-CHEAT LOCK ENGAGED
+            </span>
+            <h2 id="gateTitle" class="font-display text-2xl sm:text-4xl font-black text-white">
+              THESIS RESPONDENT SURVEY GATE
+            </h2>
+            <p id="gateDescription" class="text-slate-300 text-sm sm:text-base">
+              You have viewed <strong id="gateViewedCount" class="text-pink-400">0 of 5</strong> required slides. Strictly no skipping or partial viewing is permitted. Complete all 5 slides in exact order to unlock the official survey link.
+            </p>
+          </div>
+
+          <!-- Gate Action Area -->
+          <div id="gateLockedControls" class="pt-2">
+            <button onclick="triggerCheatWarning()"
+              class="px-8 py-4 rounded-2xl font-display font-bold text-sm tracking-wider bg-slate-900 text-rose-400 border border-rose-500/50 cursor-not-allowed opacity-85 hover:opacity-100 transition">
+              🚫 SURVEY LINK LOCKED (COMPLETE SLIDES 1–5 FIRST)
+            </button>
+          </div>
+
+          <div id="gateUnlockedControls" class="hidden pt-2 space-y-4">
+            <div class="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 font-mono text-xs">
+              ✅ AI VERIFICATION PASSED: All 5 slides (Introduction, Rationale, Objectives, Theoretical Framework, Conceptual Framework) sequentially verified!
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="openPortalGateDialogAndEmbed()"
+                class="neon-glow-btn-2s inline-flex items-center gap-3 px-7 py-4 rounded-2xl font-display font-black text-sm sm:text-base tracking-wider bg-gradient-to-r from-emerald-400 to-cyan-400 text-black shadow-xl shadow-emerald-500/40 hover:scale-105 transition transform cursor-pointer">
+                <span>⛩️ OPEN PORTAL GATE & IN-PAGE SURVEY</span>
+                <span>↓</span>
+              </button>
+
+              <button type="button" onclick="copySurveyLink()"
+                class="neon-glow-btn-2s inline-flex items-center gap-2 px-5 py-4 rounded-2xl font-mono font-bold text-xs sm:text-sm bg-slate-900 text-cyan-300 border border-cyan-400/60 hover:bg-cyan-950/70 transition cursor-pointer">
+                <span>🔗 COPY SURVEY LINK</span>
+              </button>
+
+              <a href="https://survey-vault-timeline.lovable.app/" target="_blank" rel="noopener noreferrer"
+                onclick="logHistoryEvent('SURVEY_EXTERNAL_TAB', 'Opened External Survey Link (survey-vault-timeline.lovable.app)'); speakAI('Opening survey link in a new tab.');"
+                class="neon-glow-btn-2s inline-flex items-center gap-2 px-5 py-4 rounded-2xl font-mono font-bold text-xs sm:text-sm bg-purple-950/80 text-purple-200 border border-purple-400/60 hover:bg-purple-800/50 transition">
+                <span>↗ NEW TAB</span>
+              </a>
+            </div>
+            <p class="font-mono text-xs text-slate-400">
+              Destination: <span class="text-cyan-300">https://survey-vault-timeline.lovable.app/</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMBEDDED IN-PAGE SURVEY WORKSPACE DIRECTLY BELOW SLIDES / GATE -->
+      <div id="embeddedSurveyWorkspace" class="hidden mt-8 rounded-3xl bg-[#070b19] border-2 border-cyan-400/80 shadow-2xl shadow-cyan-500/20 overflow-hidden transition-all duration-700">
+        <div class="bg-gradient-to-r from-cyan-950/90 via-purple-950/90 to-slate-950 px-5 py-4 border-b border-cyan-500/40 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg font-display font-bold text-xs bg-emerald-400 text-black">LIVE IN-PAGE SURVEY</span>
+            <div>
+              <h3 class="font-display text-sm sm:text-base font-bold text-white">EMBEDDED RESPONDENT SURVEY WORKSPACE</h3>
+              <p class="font-mono text-[11px] text-cyan-300">https://survey-vault-timeline.lovable.app/</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySurveyLink()"
+              class="neon-glow-btn-2s px-3 py-1.5 rounded-xl font-mono text-xs bg-slate-900 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/20">
+              📋 COPY LINK
+            </button>
+            <button type="button" onclick="toggleEmbeddedSurveyFallback()"
+              class="neon-glow-btn-2s px-3 py-1.5 rounded-xl font-mono text-xs bg-purple-950 text-purple-200 border border-purple-500/40 hover:bg-purple-500/20">
+              🔄 SWITCH FRAME / QUICK FORM
+            </button>
+            <button type="button" onclick="closeEmbeddedSurveyWorkspace()"
+              class="neon-glow-btn-2s px-3 py-1.5 rounded-xl font-mono text-xs bg-rose-950 text-rose-300 border border-rose-500/40 hover:bg-rose-500/20">
+              ✕ MINIMIZE
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Embedded Iframe -->
+        <div id="surveyIframeContainer" class="relative w-full bg-slate-950">
+          <iframe id="surveyPortalIframe"
+            src="https://survey-vault-timeline.lovable.app/"
+            title="Official Thesis Capstone 2 Survey Portal"
+            class="w-full h-[640px] sm:h-[760px] border-0 bg-white"
+            loading="lazy"
+            allow="clipboard-write; fullscreen"></iframe>
+
+          <!-- Interactive In-Page Respondent Answer Sheet (Always Accessible Below/Beside if external site blocks iframe) -->
+          <div id="inPageQuickSurveyFallback" class="p-6 sm:p-8 bg-[#090e20] border-t border-cyan-500/30 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-xs text-emerald-400">DIRECT IN-PAGE RESPONDENT ANSWER SHEET (OFFLINE + SYNC READY)</span>
+                <h4 class="font-display text-lg font-bold text-white mt-0.5">
+                  Factors Influencing Students Using Illustration & Design — Quick Response Capture
+                </h4>
+              </div>
+              <span class="font-mono text-xs text-slate-400">If the top frame is blocked by external X-Frame headers, answer directly here or open in a new tab.</span>
+            </div>
+
+            <form onsubmit="submitInPageSurveyResponse(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+              <div>
+                <label class="block text-cyan-300 mb-1.5">RESPONDENT INITIALS / STUDENT ID</label>
+                <input id="surveyRespId" type="text" required placeholder="e.g. LPU-MMA-2026-01"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+
+              <div>
+                <label class="block text-cyan-300 mb-1.5">PRIMARY ILLUSTRATION / DESIGN TOOL</label>
+                <select id="surveyRespTool"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+                  <option value="Adobe Illustrator">Adobe Illustrator</option>
+                  <option value="Procreate (iPad)">Procreate (iPad)</option>
+                  <option value="Clip Studio Paint">Clip Studio Paint</option>
+                  <option value="Figma / Adobe Photoshop">Figma / Adobe Photoshop</option>
+                  <option value="Traditional Sketch / Ink + Digital">Traditional Sketch / Ink + Digital</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-cyan-300 mb-1.5">MAIN INFLUENCING FACTOR (1–5 SCALE)</label>
+                <select id="surveyRespFactor"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400">
+                  <option value="5 - Perceived Usefulness & Career Portfolio">5 - Perceived Usefulness & Career Portfolio</option>
+                  <option value="4 - Ease of Use & Software Accessibility">4 - Ease of Use & Software Accessibility</option>
+                  <option value="4 - Creative Expression & Visual Storytelling">4 - Creative Expression & Visual Storytelling</option>
+                  <option value="3 - Coursework & Faculty Requirement">3 - Coursework & Faculty Requirement</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-cyan-300 mb-1.5">SHORT REFLECTION / NOTES</label>
+                <input id="surveyRespNotes" type="text" placeholder="What motivates your illustration/design workflow?"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-400" />
+              </div>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span id="inPageSurveyStatus" class="text-emerald-300">Ready to record response locally & sync with survey-vault-timeline.lovable.app</span>
+                <button type="submit"
+                  class="neon-glow-btn-2s px-6 py-3 rounded-xl font-display font-bold text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 text-black hover:opacity-95 cursor-pointer">
+                  ✓ SAVE IN-PAGE SURVEY RESPONSE
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OFFLINE AUTO-SAVE, PASSWORD-PROTECTED EXPORTS & PERMANENT BACKGROUND HISTORY VIEWER -->
+    <section id="historySection" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800">
+      <div class="rounded-3xl bg-[#0b1021] border border-cyan-500/30 p-6 sm:p-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">EVERYDAY OFFLINE PERSISTENCE & ADMIN VAULT</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+              EXPORT CENTER & <span class="text-cyan-400">PERMANENT HISTORY VIEWER</span>
+            </h2>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              All activity is auto-saved offline daily in your browser vault. Downloading (<code class="text-cyan-300">.xls</code>, <code class="text-cyan-300">.doc</code>, <code class="text-cyan-300">.html</code>), Printing, or Deleting History requires the Admin Security Password.
+            </p>
+          </div>
+
+          <!-- Password-Gated Export Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="requestAdminAction('EXPORT_EXCEL')"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-500/50 hover:bg-emerald-500/20 transition flex items-center gap-1.5">
+              <span>📊</span> EXCEL (.XLS)
+            </button>
+
+            <button onclick="requestAdminAction('EXPORT_DOCX')"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-blue-950/80 text-blue-300 border border-blue-500/50 hover:bg-blue-500/20 transition flex items-center gap-1.5">
+              <span>📄</span> WORD (.DOC)
+            </button>
+
+            <button onclick="requestAdminAction('EXPORT_HTML')"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-purple-950/80 text-purple-300 border border-purple-500/50 hover:bg-purple-500/20 transition flex items-center gap-1.5">
+              <span>🌐</span> HTML REPORT
+            </button>
+
+            <button onclick="requestAdminAction('PRINT_PAGE')"
+              class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-cyan-950/80 text-cyan-300 border border-cyan-500/50 hover:bg-cyan-500/20 transition flex items-center gap-1.5">
+              <span>🖨️</span> PRINT
+            </button>
+          </div>
+        </div>
+
+        <!-- Permanent Background History Table -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+              <span>🗄️ PERMANENT BACKGROUND ACTIVITY & DOWNLOAD LOG</span>
+              <span id="historyCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">0 RECORDS</span>
+            </h3>
+
+            <button onclick="requestAdminAction('DELETE_HISTORY')"
+              class="px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-500/50 hover:bg-rose-500/20 transition flex items-center gap-1.5">
+              <span>🗑️</span> ADMIN DELETE HISTORY
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-900/90 text-cyan-300">
+                  <th class="py-3 px-4">TIMESTAMP (DATE & TIME)</th>
+                  <th class="py-3 px-4">ACTION / FORMAT</th>
+                  <th class="py-3 px-4">DETAILS</th>
+                  <th class="py-3 px-4">SECURITY STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="divide-y divide-slate-800/70 text-slate-300">
+                <!-- Populated dynamically from localStorage -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="no-print border-t border-slate-800 bg-[#04060c] py-6 px-4 text-center font-mono text-xs text-slate-500">
+    <p>THESIS CAPSTONE PROJECT 2 • "FACTORS INFLUENCING STUDENTS USING ILLUSTRATION AND DESIGN" • IAN PATRICK BATUNGBACAL</p>
+    <p class="mt-1 text-slate-600">PROTECTED BY AI SEQUENTIAL ANTI-CHEAT SYSTEM • OFFLINE AUTO-SAVE ENABLED</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SLIDE DIALOG BOX (5-SECOND EASE FADE + CANNONBALL SFX)        -->
+  <!-- ===================================================================== -->
+  <div id="slideModalBackdrop" onclick="handleModalBackdropClick(event)"
+    class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <!-- Visual Cannonball Projectile Element -->
+    <div id="cannonballProjectile" class="pointer-events-none fixed left-1/2 top-1/2 z-50 w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 via-amber-400 to-cyan-300 shadow-[0_0_30px_#ff007f] opacity-0 flex items-center justify-center text-sm">
+      💣
+    </div>
+
+    <div id="slideModalCard" onclick="event.stopPropagation()"
+      class="w-full max-w-4xl rounded-3xl bg-[#0b1021] border-2 border-cyan-400 p-6 sm:p-8 relative overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <div>
+          <span id="modalSlideTag" class="px-3 py-1 rounded-lg font-display font-bold text-xs bg-cyan-500 text-black">SLIDE 01</span>
+          <h3 id="modalSlideTitle" class="font-display text-xl sm:text-2xl font-bold text-white mt-2">INTRODUCTION</h3>
+        </div>
+        <button onclick="closeSlideModalWith5sCannon()"
+          class="px-4 py-2 rounded-xl font-mono text-xs bg-pink-950/80 text-pink-300 border border-pink-500/50 hover:bg-pink-500/20 transition">
+          ✕ CLOSE (5S FADE)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-3 flex items-center justify-center min-h-[240px]">
+          <img id="modalSlideImg" src="introduction.png" alt="Expanded Thesis Slide"
+            class="w-full max-h-[360px] object-contain rounded-xl"
+            onerror="this.style.display='none'; document.getElementById('modalFallbackBox').classList.remove('hidden');" />
+          <div id="modalFallbackBox" class="hidden p-6 text-center space-y-3">
+            <div class="text-4xl">📊</div>
+            <p id="modalFallbackFilename" class="font-mono text-sm text-cyan-400">introduction.png</p>
+            <p class="text-xs text-slate-400">High-Resolution Thesis Infographic View</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 space-y-4">
+          <p id="modalSlideDescription" class="text-sm text-slate-300 leading-relaxed"></p>
+          <ul id="modalSlideBullets" class="space-y-2 text-xs font-mono text-cyan-200"></ul>
+          <div class="pt-3 border-t border-slate-800 text-[11px] font-mono text-pink-300">
+            💡 TIP: Click anywhere outside this dialog box to trigger the 5-second neon ease fade animation & cannonball sound effect.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADMIN SECURITY PASSWORD PROMPT (codegeas)                    -->
+  <!-- ===================================================================== -->
+  <div id="passwordModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#0b1021] neon-pink-box p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full font-mono text-xs bg-rose-500/20 text-rose-300 border border-rose-500/50">
+          🔐 ADMIN SECURITY GATE
+        </span>
+        <button onclick="closePasswordModal()" class="text-slate-400 hover:text-white font-mono text-sm">✕</button>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-bold text-white">ENTER ADMIN PASSWORD</h3>
+        <p id="passwordActionDesc" class="text-xs text-slate-400 mt-1 font-mono">
+          Authorization required to download, print, or modify permanent thesis history.
+        </p>
+      </div>
+
+      <form onsubmit="submitAdminPassword(event)" class="space-y-4">
+        <input id="adminPasswordInput" type="password" autocomplete="off" placeholder="Enter security password..."
+          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-white font-mono text-sm focus:outline-none focus:border-cyan-400" />
+        <p id="passwordErrorMsg" class="hidden text-xs font-mono text-rose-400">
+          ⛔ ACCESS DENIED: Invalid password. Only Admin can authorize this action.
+        </p>
+        <div class="flex items-center justify-end gap-3">
+          <button type="button" onclick="closePasswordModal()"
+            class="px-4 py-2.5 rounded-xl font-mono text-xs bg-slate-900 text-slate-400 hover:text-white">
+            CANCEL
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl font-display font-bold text-xs bg-gradient-to-r from-cyan-500 to-pink-500 text-black hover:opacity-90">
+            VERIFY & EXECUTE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PORTAL GATE DIALOG BOX (UNLOCKED AFTER ALL 5 SLIDES)         -->
+  <!-- ===================================================================== -->
+  <div id="portalGateDialogModal" onclick="if(event.target.id==='portalGateDialogModal') closePortalGateDialog()"
+    class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()"
+      class="w-full max-w-xl rounded-3xl bg-[#0b1021] neon-green-box p-6 sm:p-8 space-y-5 relative overflow-hidden">
+      <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3">
+        <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50">
+          ⛩️ SURVEY PORTAL GATE UNLOCKED
+        </span>
+        <button type="button" onclick="closePortalGateDialog()" class="text-slate-400 hover:text-white font-mono text-sm">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-display text-2xl font-bold text-white">ANSWER SURVEY INSIDE MAIN WEBPAGE</h3>
+        <p class="font-mono text-xs text-slate-300 leading-relaxed">
+          All 5 slides have been verified sequentially. Click <strong class="text-emerald-300">LAUNCH IN-PAGE SURVEY BELOW</strong> to open the survey workspace directly inside this webpage right below the slides section, or copy/open the external link directly.
+        </p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-950 border border-cyan-500/30 font-mono text-xs text-cyan-300 break-all">
+        https://survey-vault-timeline.lovable.app/
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <button type="button" onclick="launchEmbeddedSurveyBelowSlides()"
+          class="neon-glow-btn-2s flex-1 min-w-[200px] px-5 py-3.5 rounded-2xl font-display font-black text-xs sm:text-sm bg-gradient-to-r from-emerald-400 to-cyan-400 text-black hover:opacity-95 cursor-pointer">
+          🚀 LAUNCH IN-PAGE SURVEY BELOW
+        </button>
+        <button type="button" onclick="copySurveyLink()"
+          class="neon-glow-btn-2s px-4 py-3.5 rounded-2xl font-mono font-bold text-xs bg-slate-900 text-cyan-300 border border-cyan-500/50 hover:bg-cyan-950/60 cursor-pointer">
+          🔗 COPY LINK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div id="cyberToast" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="rounded-2xl bg-[#0b1021]/95 border border-cyan-400 px-4 py-3 shadow-2xl shadow-cyan-500/30 flex items-start gap-3">
+      <span id="toastIcon" class="text-xl">🤖</span>
+      <div>
+        <p id="toastTitle" class="font-display font-bold text-xs text-cyan-300">AI SYSTEM NOTICE</p>
+        <p id="toastMessage" class="font-mono text-xs text-slate-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * THESIS SLIDES DATA
+     * Maps exact filenames requested:
+     * 1. introduction.png
+     * 2. rationale.png
+     * 3. objectives.png
+     * 4. theoretical framework.png
+     * 5. conceptual framework.png
+     */
+    const THESIS_SLIDES = [
+      {
+        id: 0,
+        stepLabel: '01 // INTRO',
+        filename: 'introduction.png',
+        title: 'INTRODUCTION',
+        subtitle: 'DIGITAL & TRADITIONAL ILLUSTRATION IN MODERN DESIGN EDUCATION',
+        summary: 'Illustration and graphic design have evolved into core pillars of visual communication. This study investigates the intrinsic, technological, and academic factors influencing students at Lyceum of the Philippines University - Manila in adopting illustration and design tools.',
+        bullets: [
+          '• Rapid shift toward digital vector & raster illustration workflows',
+          '• Increasing demand for visual storytelling in multimedia industries',
+          '• Examines student motivation, tool accessibility, and creative confidence'
+        ],
+        narration: 'Slide 1: Introduction. This thesis examines the key factors influencing students using illustration and design at Lyceum of the Philippines University Manila, focusing on creative motivation, digital tools, and visual communication.',
+        svgDiagram: `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28">
+          <rect x="10" y="20" width="85" height="80" rx="12" fill="rgba(0,245,255,0.12)" stroke="#00f5ff" stroke-width="2"/>
+          <text x="52" y="65" fill="#00f5ff" font-size="11" font-family="monospace" text-anchor="middle">STUDENTS</text>
+          <path d="M100 60 L130 60" stroke="#ff007f" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="135" y="20" width="85" height="80" rx="12" fill="rgba(157,78,221,0.15)" stroke="#9d4edd" stroke-width="2"/>
+          <text x="177" y="65" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">DESIGN TOOLS</text>
+          <path d="M225 60 L250 60" stroke="#00ff9d" stroke-width="2"/>
+          <circle cx="282" cy="60" r="28" fill="rgba(0,255,157,0.15)" stroke="#00ff9d" stroke-width="2"/>
+          <text x="282" y="64" fill="#00ff9d" font-size="10" font-family="monospace" text-anchor="middle">IMPACT</text>
+        </svg>`
+      },
+      {
+        id: 1,
+        stepLabel: '02 // RATIONALE',
+        filename: 'rationale.png',
+        title: 'RATIONALE',
+        subtitle: 'SIGNIFICANCE TO STUDENTS, EDUCATORS & CREATIVE INDUSTRIES',
+        summary: 'Understanding why students gravitate toward specific illustration and design practices bridges the gap between classroom instruction and industry expectations. Findings empower educators to optimize laboratory software, mentorship, and creative curriculum design.',
+        bullets: [
+          '• Identifies barriers such as hardware cost and software learning curves',
+          '• Guides LPU-Manila faculty in tailoring hands-on design workshops',
+          '• Prepares aspiring illustrators and designers for competitive portfolios'
+        ],
+        narration: 'Slide 2: Rationale. Identifying the drivers and barriers behind illustration and design empowers educators to improve software training, laboratory resources, and student career readiness.',
+        svgDiagram: `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28">
+          <polygon points="160,12 290,105 30,105" fill="rgba(255,0,127,0.12)" stroke="#ff007f" stroke-width="2"/>
+          <text x="160" y="55" fill="#ff007f" font-size="10" font-family="monospace" text-anchor="middle">INDUSTRY READINESS</text>
+          <text x="160" y="78" fill="#00f5ff" font-size="10" font-family="monospace" text-anchor="middle">CURRICULUM ALIGNMENT</text>
+          <text x="160" y="98" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">STUDENT CREATIVE GROWTH</text>
+        </svg>`
+      },
+      {
+        id: 2,
+        stepLabel: '03 // OBJECTIVES',
+        filename: 'objectives.png',
+        title: 'OBJECTIVES',
+        subtitle: 'GENERAL & SPECIFIC RESEARCH GOALS (N = 100 RESPONDENTS)',
+        summary: 'The primary objective of this capstone research is to determine and measure the significant factors influencing students in utilizing illustration and design across academic and personal projects.',
+        bullets: [
+          '• Profile respondent demographics, year level, and preferred design platforms',
+          '• Assess technological, aesthetic, peer, and career-oriented motivators',
+          '• Formulate actionable guidelines to elevate student illustration proficiency'
+        ],
+        narration: 'Slide 3: Objectives. Our research profiles student designers, measures technological and creative motivators across 100 respondents, and formulates actionable academic guidelines.',
+        svgDiagram: `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28">
+          <circle cx="160" cy="60" r="46" fill="none" stroke="#00f5ff" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="60" r="30" fill="rgba(157,78,221,0.2)" stroke="#9d4edd" stroke-width="2"/>
+          <circle cx="160" cy="60" r="12" fill="#00ff9d"/>
+          <text x="160" y="116" fill="#00f5ff" font-size="10" font-family="monospace" text-anchor="middle">TARGET: 100 VALIDATED RESPONDENTS</text>
+        </svg>`
+      },
+      {
+        id: 3,
+        stepLabel: '04 // THEORETICAL',
+        filename: 'theoretical framework.png',
+        title: 'THEORETICAL FRAMEWORK',
+        subtitle: 'TECHNOLOGY ACCEPTANCE MODEL (TAM) & DUAL CODING THEORY',
+        summary: 'Grounded in Davis’s Technology Acceptance Model (TAM) and Paivio’s Dual Coding Theory, this framework explains how Perceived Usefulness, Perceived Ease of Use, and visual-verbal cognitive processing drive student adoption of illustration software.',
+        bullets: [
+          '• Technology Acceptance Model (TAM): Perceived Ease of Use & Usefulness',
+          '• Dual Coding Theory: Synergy of visual imagery and conceptual learning',
+          '• Visual Rhetoric Theory: Persuasive communication through graphic design'
+        ],
+        narration: 'Slide 4: Theoretical Framework. Grounded in the Technology Acceptance Model and Dual Coding Theory, explaining how perceived usefulness and visual cognition shape student design adoption.',
+        svgDiagram: `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28">
+          <rect x="15" y="15" width="120" height="38" rx="8" fill="rgba(0,245,255,0.15)" stroke="#00f5ff" stroke-width="1.5"/>
+          <text x="75" y="38" fill="#00f5ff" font-size="9" font-family="monospace" text-anchor="middle">PERCEIVED USEFULNESS</text>
+          <rect x="15" y="68" width="120" height="38" rx="8" fill="rgba(157,78,221,0.15)" stroke="#9d4edd" stroke-width="1.5"/>
+          <text x="75" y="91" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">EASE OF USE (TAM)</text>
+          <rect x="180" y="38" width="125" height="45" rx="10" fill="rgba(0,255,157,0.15)" stroke="#00ff9d" stroke-width="2"/>
+          <text x="242" y="64" fill="#00ff9d" font-size="10" font-family="monospace" text-anchor="middle">DESIGN ADOPTION</text>
+          <line x1="135" y1="34" x2="180" y2="55" stroke="#00f5ff" stroke-width="1.5"/>
+          <line x1="135" y1="87" x2="180" y2="66" stroke="#9d4edd" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 4,
+        stepLabel: '05 // CONCEPTUAL',
+        filename: 'conceptual framework.png',
+        title: 'CONCEPTUAL FRAMEWORK',
+        subtitle: 'INPUT — PROCESS — OUTPUT (IPO) RESEARCH PARADIGM',
+        summary: 'The Input-Process-Output (IPO) paradigm maps student profiles and influencing factors (Input), through sequential slide verification and quantitative survey analysis (Process), culminating in a strategic Illustration & Design Enhancement Plan (Output).',
+        bullets: [
+          '• INPUT: Student Profile, Software Access, Aesthetic & Career Factors',
+          '• PROCESS: Anti-Cheat Slide Verification, Survey Gathering & Statistical Analysis',
+          '• OUTPUT: Enhanced Illustration & Design Adoption Framework for LPU-Manila'
+        ],
+        narration: 'Slide 5: Conceptual Framework. Using the Input Process Output model, student factors are analyzed through validated surveys to produce an enhanced illustration and design framework. All five slides are now complete!',
+        svgDiagram: `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28">
+          <rect x="10" y="25" width="85" height="70" rx="10" fill="rgba(0,245,255,0.12)" stroke="#00f5ff" stroke-width="2"/>
+          <text x="52" y="64" fill="#00f5ff" font-size="11" font-family="monospace" text-anchor="middle">INPUT</text>
+          <rect x="118" y="25" width="85" height="70" rx="10" fill="rgba(255,0,127,0.12)" stroke="#ff007f" stroke-width="2"/>
+          <text x="160" y="64" fill="#ff007f" font-size="11" font-family="monospace" text-anchor="middle">PROCESS</text>
+          <rect x="225" y="25" width="85" height="70" rx="10" fill="rgba(0,255,157,0.15)" stroke="#00ff9d" stroke-width="2"/>
+          <text x="267" y="64" fill="#00ff9d" font-size="11" font-family="monospace" text-anchor="middle">OUTPUT</text>
+          <line x1="95" y1="60" x2="118" y2="60" stroke="#fff" stroke-width="2"/>
+          <line x1="203" y1="60" x2="225" y2="60" stroke="#fff" stroke-width="2"/>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & OFFLINE EVERYDAY LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_STATE = 'thesis_capstone2_state_v1';
+    const STORAGE_KEY_HISTORY = 'thesis_capstone2_history_v1';
+    const SURVEY_TARGET_URL = 'https://survey-vault-timeline.lovable.app/';
+    const ADMIN_PASSWORD = 'codegeas';
+    const uploadedSlideDataUrls = {};
+    let currentSlideIndex = 0;
+    let verifiedSlides = [false, false, false, false, false];
+    let slideScanTimer = null;
+    let aiVoiceEnabled = true;
+    let bgMusicPlaying = false;
+    let audioCtx = null;
+    let musicInterval = null;
+    let pendingAdminAction = null;
+    let modalCloseTimeout = null;
+
+    // Load saved offline state
+    function loadOfflineState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.verifiedSlides) && parsed.verifiedSlides.length === 5) {
+            verifiedSlides = parsed.verifiedSlides;
+          }
+          if (typeof parsed.currentSlideIndex === 'number' && parsed.currentSlideIndex >= 0 && parsed.currentSlideIndex < 5) {
+            // Ensure currentSlideIndex never exceeds highest unlocked slide
+            const maxUnlocked = getHighestUnlockedIndex();
+            currentSlideIndex = Math.min(parsed.currentSlideIndex, maxUnlocked);
+          }
+        }
+      } catch (err) {
+        console.warn('Offline state load fallback:', err);
+      }
+    }
+
+    // Save offline state every time an interaction occurs
+    function saveOfflineState() {
+      try {
+        const payload = {
+          verifiedSlides,
+          currentSlideIndex,
+          lastSavedDate: new Date().toLocaleDateString(),
+          lastSavedTimestamp: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(payload));
+        const badge = document.getElementById('autoSaveBadge');
+        if (badge) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> SAVED OFFLINE (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+        }
+      } catch (err) {
+        console.warn('Offline save error:', err);
+      }
+    }
+
+    // Permanent Background History Viewer storage
+    function getHistoryLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function logHistoryEvent(actionType, details, status = 'VERIFIED') {
+      const logs = getHistoryLogs();
+      const now = new Date();
+      logs.unshift({
+        id: Date.now(),
+        timestamp: `${now.toLocaleDateString()} ${now.toLocaleTimeString()}`,
+        actionType,
+        details,
+        status
+      });
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(logs));
+      renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+      const logs = getHistoryLogs();
+      const tbody = document.getElementById('historyTableBody');
+      const countBadge = document.getElementById('historyCountBadge');
+      countBadge.textContent = `${logs.length} RECORD${logs.length === 1 ? '' : 'S'}`;
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-6 px-4 text-center text-slate-500">
+              No permanent history records yet. Slide completions, exports, and prints will appear here automatically.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map(item => `
+        <tr class="hover:bg-cyan-500/5 transition">
+          <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${item.timestamp}</td>
+          <td class="py-3 px-4 font-bold text-cyan-300 whitespace-nowrap">${item.actionType}</td>
+          <td class="py-3 px-4 text-slate-200">${item.details}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[11px]">
+              ${item.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // STRICT SEQUENTIAL ANTI-CHEAT LOGIC (NO SKIPS ALLOWED)
+    // =========================================================================
+    function getHighestUnlockedIndex() {
+      // Slide 0 is always unlocked. Slide N is unlocked only if slides 0..N-1 are verified.
+      for (let i = 0; i < verifiedSlides.length; i++) {
+        if (!verifiedSlides[i]) return i;
+      }
+      return verifiedSlides.length - 1;
+    }
+
+    function isAllSlidesVerified() {
+      return verifiedSlides.every(Boolean);
+    }
+
+    function startSlideVerificationTimer(index) {
+      clearInterval(slideScanTimer);
+      const dwellBadge = document.getElementById('dwellTimerBadge');
+      const pill = document.getElementById('slideVerificationPill');
+
+      if (verifiedSlides[index]) {
+        dwellBadge.textContent = `✅ SLIDE 0${index + 1} VERIFIED`;
+        pill.textContent = '✓ SEQUENTIALLY VERIFIED';
+        pill.className = 'px-3 py-1 rounded-full font-mono text-xs bg-emerald-950/80 text-emerald-300 border border-emerald-500/50';
+        return;
+      }
+
+      // Require 2.5 seconds of active viewing per slide so AI detects genuine viewing (anti-skip)
+      let remaining = 3;
+      dwellBadge.textContent = `⏱️ AI VERIFYING: ${remaining}s`;
+      pill.textContent = `AI SCANNING (${remaining}s)...`;
+      pill.className = 'px-3 py-1 rounded-full font-mono text-xs bg-amber-950/80 text-amber-300 border border-amber-500/50 animate-pulse';
+
+      slideScanTimer = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          dwellBadge.textContent = `⏱️ AI VERIFYING: ${remaining}s`;
+          pill.textContent = `AI SCANNING (${remaining}s)...`;
+        } else {
+          clearInterval(slideScanTimer);
+          verifiedSlides[index] = true;
+          saveOfflineState();
+          playSuccessChime();
+          logHistoryEvent('SLIDE_VERIFIED', `Completed Slide ${index + 1}: ${THESIS_SLIDES[index].title} (${THESIS_SLIDES[index].filename})`);
+          updateAllUI();
+
+          if (isAllSlidesVerified()) {
+            speakAI('Congratulations! All five thesis slides have been sequentially verified. The Survey Gate is now unlocked.');
+            showToast('SURVEY GATE UNLOCKED', 'All 5 slides verified! You may now access the official survey.', '🔓');
+          } else {
+            speakAI(`Slide ${index + 1}, ${THESIS_SLIDES[index].title}, verified. Next slide unlocked.`);
+            showToast(`SLIDE 0${index + 1} VERIFIED`, `Proceed to Slide 0${index + 2} using the Neon Next Arrow.`, '✅');
+          }
+        }
+      }, 1000);
+    }
+
+    function selectSlide(targetIndex) {
+      const highestUnlocked = getHighestUnlockedIndex();
+
+      // ANTI-CHEAT CHECK: Block skipping ahead!
+      if (targetIndex > highestUnlocked) {
+        triggerCheatWarning(`Cheating detected! You cannot skip to Slide ${targetIndex + 1}. Please complete Slide ${highestUnlocked + 1} first.`);
+        return;
+      }
+
+      currentSlideIndex = targetIndex;
+      playNeonClick();
+      saveOfflineState();
+      updateAllUI();
+      startSlideVerificationTimer(currentSlideIndex);
+    }
+
+    function navigateSlide(delta) {
+      const nextIdx = currentSlideIndex + delta;
+      if (nextIdx < 0 || nextIdx >= THESIS_SLIDES.length) return;
+      selectSlide(nextIdx);
+    }
+
+    function triggerCheatWarning(customMsg) {
+      const msg = customMsg || 'Cheating detected! Strictly no skipping allowed. You must complete all 5 slides in sequential order before opening the Survey Gate.';
+      playAlarmSound();
+      speakAI(msg);
+      showToast('ANTI-CHEAT AI ALERT', msg, '🚨');
+      const banner = document.getElementById('aiStatusBanner');
+      if (banner) {
+        banner.className = 'text-xs font-mono text-rose-400 flex items-center gap-2 font-bold';
+        banner.innerHTML = `<span>🚨 CHEAT ATTEMPT BLOCKED:</span><span>${msg}</span>`;
+      }
+    }
+
+    function resetProgressWithWarning() {
+      verifiedSlides = [false, false, false, false, false];
+      currentSlideIndex = 0;
+      saveOfflineState();
+      updateAllUI();
+      startSlideVerificationTimer(0);
+      speakAI('Slide progress has been reset to Slide 1.');
+      showToast('PROGRESS RESET', 'Sequential viewing restarted from Slide 01.', '🔄');
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function updateAllUI() {
+      const slide = THESIS_SLIDES[currentSlideIndex];
+      const verifiedCount = verifiedSlides.filter(Boolean).length;
+      const percent = Math.round((verifiedCount / THESIS_SLIDES.length) * 100);
+      const highestUnlocked = getHighestUnlockedIndex();
+
+      // Update Hero Progress
+      document.getElementById('heroProgressLabel').textContent = `${verifiedCount} / 5 SLIDES VERIFIED (${percent}%)`;
+      document.getElementById('heroProgressBar').style.width = `${percent}%`;
+
+      // Update Mini Step Indicators in Hero 3D Card
+      const miniContainer = document.getElementById('miniStepIndicators');
+      miniContainer.innerHTML = THESIS_SLIDES.map((s, idx) => {
+        const done = verifiedSlides[idx];
+        return `<div class="h-2 rounded-full ${done ? 'bg-emerald-400 shadow-sm shadow-emerald-400' : 'bg-slate-800'}"></div>`;
+      }).join('');
+
+      // Update Stepper Pills above Carousel
+      const stepperBar = document.getElementById('slideStepperBar');
+      stepperBar.innerHTML = THESIS_SLIDES.map((s, idx) => {
+        const isCurrent = idx === currentSlideIndex;
+        const isDone = verifiedSlides[idx];
+        const isLocked = idx > highestUnlocked;
+
+        let classes = 'p-3 rounded-2xl border font-mono text-xs text-left transition flex items-center justify-between ';
+        if (isCurrent) {
+          classes += 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/20';
+        } else if (isDone) {
+          classes += 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300 hover:bg-emerald-950/70';
+        } else if (isLocked) {
+          classes += 'bg-slate-950/70 border-slate-800 text-slate-500 opacity-70 cursor-not-allowed';
+        } else {
+          classes += 'bg-slate-900/80 border-slate-700 text-slate-300 hover:border-cyan-500/40';
+        }
+
+        const icon = isDone ? '✅' : isLocked ? '🔒' : '▶️';
+        return `
+          <button type="button" onclick="selectSlide(${idx})" class="${classes}">
+            <span class="truncate font-semibold">${s.stepLabel}</span>
+            <span>${icon}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Update Carousel Content
+      document.getElementById('slideNumberBadge').textContent = `SLIDE 0${currentSlideIndex + 1} / 05`;
+      document.getElementById('slideFileBadge').textContent = slide.filename;
+      document.getElementById('activeSlideTitle').textContent = slide.title;
+      document.getElementById('activeSlideSubtitle').textContent = slide.subtitle;
+      document.getElementById('activeSlideSummary').textContent = slide.summary;
+      document.getElementById('activeSlideBullets').innerHTML = slide.bullets.map(b => `<li>${b}</li>`).join('');
+
+      // Update Image + Fallback Graphic
+      const imgEl = document.getElementById('activeSlideImage');
+      const fallbackEl = document.getElementById('slideFallbackGraphic');
+      imgEl.style.display = 'block';
+      fallbackEl.classList.add('hidden');
+      imgEl.src = uploadedSlideDataUrls[slide.filename] || slide.filename;
+      document.getElementById('fallbackFileTag').textContent = slide.filename;
+      document.getElementById('fallbackSvgContainer').innerHTML = slide.svgDiagram;
+
+      // Update Previous / Next Arrow States
+      document.getElementById('prevSlideBtn').disabled = currentSlideIndex === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlideIndex === THESIS_SLIDES.length - 1;
+
+      // Update Survey Gate Lock / Unlock State
+      const allDone = isAllSlidesVerified();
+      document.getElementById('gateViewedCount').textContent = `${verifiedCount} of 5`;
+
+      const gateCard = document.getElementById('surveyGateCard');
+      const gateIcon = document.getElementById('gateLockIcon');
+      const gateTag = document.getElementById('gateStatusTag');
+      const lockedCtrls = document.getElementById('gateLockedControls');
+      const unlockedCtrls = document.getElementById('gateUnlockedControls');
+      const heroGateBadge = document.getElementById('heroGateBadge');
+
+      if (allDone) {
+        gateCard.classList.remove('neon-pink-box');
+        gateCard.classList.add('neon-green-box');
+        gateIcon.textContent = '🔓';
+        gateIcon.className = 'w-20 h-20 mx-auto rounded-2xl bg-emerald-950/90 border border-emerald-400 flex items-center justify-center text-4xl shadow-lg shadow-emerald-500/40 animate-bounce';
+        gateTag.textContent = 'ACCESS GRANTED — ALL 5 SLIDES VERIFIED';
+        gateTag.className = 'inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50';
+        lockedCtrls.classList.add('hidden');
+        unlockedCtrls.classList.remove('hidden');
+
+        heroGateBadge.textContent = 'UNLOCKED 🔓';
+        heroGateBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-500/50';
+
+        document.getElementById('aiStatusBanner').className = 'text-xs font-mono text-emerald-400 flex items-center gap-2';
+        document.getElementById('aiStatusBanner').innerHTML = '<span>✅ AI VERIFIED:</span><span>Survey Gate is unlocked and ready for respondent entry.</span>';
+      } else {
+        gateCard.classList.add('neon-pink-box');
+        gateCard.classList.remove('neon-green-box');
+        gateIcon.textContent = '🔒';
+        gateIcon.className = 'w-20 h-20 mx-auto rounded-2xl bg-rose-950/80 border border-rose-500/60 flex items-center justify-center text-4xl shadow-lg shadow-rose-500/30';
+        gateTag.textContent = 'ACCESS DENIED — ANTI-CHEAT LOCK ENGAGED';
+        gateTag.className = 'inline-block px-3.5 py-1 rounded-full font-mono text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/50';
+        lockedCtrls.classList.remove('hidden');
+        unlockedCtrls.classList.add('hidden');
+
+        heroGateBadge.textContent = 'LOCKED 🔒';
+        heroGateBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-rose-950 text-rose-400 border border-rose-500/40';
+      }
+    }
+
+    // =========================================================================
+    // MODAL DIALOG BOX (5-SECOND EASE FADE + CANNONBALL SOUND EFFECT)
+    // =========================================================================
+    function openSlideModal(index) {
+      clearTimeout(modalCloseTimeout);
+      const slide = THESIS_SLIDES[index];
+      const backdrop = document.getElementById('slideModalBackdrop');
+
+      document.getElementById('modalSlideTag').textContent = `SLIDE 0${index + 1} // ${slide.filename}`;
+      document.getElementById('modalSlideTitle').textContent = slide.title;
+      document.getElementById('modalSlideDescription').textContent = slide.summary;
+      document.getElementById('modalSlideBullets').innerHTML = slide.bullets.map(b => `<li>${b}</li>`).join('');
+
+      const modalImg = document.getElementById('modalSlideImg');
+      const modalFallback = document.getElementById('modalFallbackBox');
+      modalImg.style.display = 'block';
+      modalFallback.classList.add('hidden');
+      modalImg.src = uploadedSlideDataUrls[slide.filename] || slide.filename;
+      document.getElementById('modalFallbackFilename').textContent = slide.filename;
+
+      backdrop.classList.remove('modal-closing-5s');
+      backdrop.classList.add('modal-open');
+      playNeonClick();
+      speakAI(slide.narration);
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'slideModalBackdrop') {
+        closeSlideModalWith5sCannon();
+      }
+    }
+
+    function closeSlideModalWith5sCannon() {
+      const backdrop = document.getElementById('slideModalBackdrop');
+      if (!backdrop.classList.contains('modal-open')) return;
+
+      // Play Cannonball Sound Effect + trigger 5-second neon ease fade animation & cannonball projectile
+      playCannonballSound();
+      const ball = document.getElementById('cannonballProjectile');
+      if (ball) {
+        ball.classList.remove('cannonball-anim-active');
+        void ball.offsetWidth;
+        ball.classList.add('cannonball-anim-active');
+      }
+      backdrop.classList.remove('modal-open');
+      backdrop.classList.add('modal-closing-5s');
+
+      showToast('5-SECOND EASE FADE', 'Cannonball SFX triggered. Closing slide dialog smoothly over 5 seconds...', '💥');
+
+      modalCloseTimeout = setTimeout(() => {
+        backdrop.classList.remove('modal-closing-5s');
+        if (ball) ball.classList.remove('cannonball-anim-active');
+      }, 5050);
+    }
+
+    // =========================================================================
+    // PORTAL GATE DIALOG & EMBEDDED IN-PAGE SURVEY BELOW SLIDES
+    // =========================================================================
+    function openPortalGateDialogAndEmbed() {
+      if (!isAllSlidesVerified()) {
+        triggerCheatWarning('Portal Gate locked! Complete all 5 slides in sequential order first.');
+        return;
+      }
+      playNeonClick();
+      document.getElementById('portalGateDialogModal').classList.remove('hidden');
+      speakAI('Portal Gate unlocked. You can launch the survey directly inside the main webpage below the slides.');
+    }
+
+    function closePortalGateDialog() {
+      document.getElementById('portalGateDialogModal').classList.add('hidden');
+    }
+
+    function launchEmbeddedSurveyBelowSlides() {
+      if (!isAllSlidesVerified()) {
+        triggerCheatWarning('Complete all 5 slides before opening the in-page survey.');
+        return;
+      }
+      closePortalGateDialog();
+      const workspace = document.getElementById('embeddedSurveyWorkspace');
+      const iframe = document.getElementById('surveyPortalIframe');
+      workspace.classList.remove('hidden');
+      if (iframe && (!iframe.src || iframe.src === 'about:blank')) {
+        iframe.src = SURVEY_TARGET_URL;
+      }
+      playSuccessChime();
+      logHistoryEvent('PORTAL_GATE_EMBED', 'Opened In-Page Survey Workspace below slides (survey-vault-timeline.lovable.app)');
+      showToast('IN-PAGE SURVEY OPENED', 'You can now answer the survey directly below the slides.', '⛩️');
+      workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeEmbeddedSurveyWorkspace() {
+      document.getElementById('embeddedSurveyWorkspace').classList.add('hidden');
+      playNeonClick();
+    }
+
+    function toggleEmbeddedSurveyFallback() {
+      const iframe = document.getElementById('surveyPortalIframe');
+      iframe.classList.toggle('hidden');
+      playNeonClick();
+      showToast('VIEWPORT SWITCHED', iframe.classList.contains('hidden') ? 'Showing Direct In-Page Answer Form.' : 'Showing Embedded Portal Frame + Answer Form.', '🔄');
+    }
+
+    function copySurveyLink() {
+      const textArea = document.createElement('textarea');
+      textArea.value = SURVEY_TARGET_URL;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        playSuccessChime();
+        logHistoryEvent('COPY_SURVEY_LINK', `Copied ${SURVEY_TARGET_URL}`);
+        showToast('SURVEY LINK COPIED', SURVEY_TARGET_URL, '🔗');
+      } catch (e) {
+        showToast('COPY NOTICE', SURVEY_TARGET_URL, '🔗');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyFullSourceCode() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const textArea = document.createElement('textarea');
+      textArea.value = fullHtml;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        playSuccessChime();
+        logHistoryEvent('COPY_SOURCE_CODE', 'Copied full single-file HTML/CSS/JS source code');
+        showToast('FULL CODE COPIED', 'Entire index.html source code copied to clipboard!', '📋');
+      } catch (e) {
+        showToast('COPY FAILED', 'Unable to copy automatically in this browser context.', '⚠️');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function handleLocalSlideUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      let matchedCount = 0;
+      files.forEach(file => {
+        const lowerName = file.name.toLowerCase();
+        const targetSlide = THESIS_SLIDES.find(s => s.filename.toLowerCase() === lowerName);
+        if (targetSlide) {
+          matchedCount++;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            uploadedSlideDataUrls[targetSlide.filename] = ev.target.result;
+            updateAllUI();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      playSuccessChime();
+      logHistoryEvent('LOCAL_SLIDE_LOAD', `Loaded ${matchedCount} matching slide image(s) into memory`);
+      showToast('SLIDE IMAGES LOADED', `Matched ${matchedCount} of 5 target slide PNG files.`, '🖼️');
+    }
+
+    function submitInPageSurveyResponse(event) {
+      event.preventDefault();
+      if (!isAllSlidesVerified()) {
+        triggerCheatWarning('Complete all 5 slides before submitting survey responses.');
+        return;
+      }
+      const respId = document.getElementById('surveyRespId').value.trim();
+      const tool = document.getElementById('surveyRespTool').value;
+      const factor = document.getElementById('surveyRespFactor').value;
+      const notes = document.getElementById('surveyRespNotes').value.trim() || 'No extra notes';
+
+      playSuccessChime();
+      speakAI('Your survey response has been recorded locally in the thesis log.');
+      logHistoryEvent('SURVEY_RESPONSE_LOGGED', `ID: ${respId} | Tool: ${tool} | Factor: ${factor} | Note: ${notes}`);
+      document.getElementById('inPageSurveyStatus').textContent = `✅ Recorded response for ${respId} (${tool}) at ${new Date().toLocaleTimeString()}.`;
+      showToast('RESPONSE RECORDED', `Saved response for ${respId} in permanent history.`, '✅');
+      event.target.reset();
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'slideModalBackdrop') {
+        closeSlideModalWith5sCannon();
+      }
+    }
+
+    function closeSlideModalWith5sCannon() {
+      const backdrop = document.getElementById('slideModalBackdrop');
+      if (!backdrop.classList.contains('modal-open')) return;
+
+      // Play Cannonball Sound Effect + trigger 5-second neon ease fade animation
+      playCannonballSound();
+      backdrop.classList.remove('modal-open');
+      backdrop.classList.add('modal-closing-5s');
+
+      showToast('5-SECOND EASE FADE', 'Cannonball SFX triggered. Closing slide dialog smoothly over 5 seconds...', '💥');
+
+      modalCloseTimeout = setTimeout(() => {
+        backdrop.classList.remove('modal-closing-5s');
+      }, 5050);
+    }
+
+    // =========================================================================
+    // WEB AUDIO API: CANNONBALL SFX, NEON CLICKS & SYNTHWAVE MUSIC
+    // =========================================================================
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Synthesized Cannonball Boom + Whoosh Sound Effect
+    function playCannonballSound() {
+      try {
+        ensureAudioContext();
+        const now = audioCtx.currentTime;
+
+        // 1. Sub-bass Cannon Thump
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.9);
+
+        gain.gain.setValueAtTime(0.9, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+
+        // 2. Explosion & Air Whoosh Noise Burst
+        const bufferSize = audioCtx.sampleRate * 1.8;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.45));
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now);
+        filter.frequency.exponentialRampToValueAtTime(110, now + 1.6);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.7, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.75);
+
+        whiteNoise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        whiteNoise.start(now);
+      } catch (e) {
+        console.warn('Audio playback skipped:', e);
+      }
+    }
+
+    function playNeonClick() {
+      try {
+        ensureAudioContext();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.08);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function playSuccessChime() {
+      try {
+        ensureAudioContext();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const now = audioCtx.currentTime + idx * 0.09;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function playAlarmSound() {
+      try {
+        ensureAudioContext();
+        [0, 0.18].forEach(offset => {
+          const now = audioCtx.currentTime + offset;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.15);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        });
+      } catch (e) {}
+    }
+
+    // Ambient Cyberpunk Synthwave Arpeggiator
+    function toggleBgMusic() {
+      const btnText = document.getElementById('musicBtnText');
+      if (bgMusicPlaying) {
+        bgMusicPlaying = false;
+        clearInterval(musicInterval);
+        btnText.textContent = 'MUSIC: OFF';
+        showToast('SYNTHWAVE AUDIO', 'Background ambient music paused.', '🔇');
+      } else {
+        ensureAudioContext();
+        bgMusicPlaying = true;
+        btnText.textContent = 'MUSIC: ON';
+        showToast('SYNTHWAVE AUDIO', 'Cyberpunk ambient synth loop activated.', '🎵');
+
+        const bassNotes = [110, 110, 130.81, 146.83, 98, 98, 130.81, 164.81];
+        let step = 0;
+        musicInterval = setInterval(() => {
+          if (!bgMusicPlaying) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(bassNotes[step % bassNotes.length], now);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.34);
+          step++;
+        }, 360);
+      }
+    }
+
+    // =========================================================================
+    // WEB SPEECH API: AI VOICE NARRATOR
+    // =========================================================================
+    function speakAI(text) {
+      if (!aiVoiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.02;
+        utterance.pitch = 1.05;
+        utterance.volume = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {}
+    }
+
+    function toggleAIVoice() {
+      aiVoiceEnabled = !aiVoiceEnabled;
+      document.getElementById('voiceBtnText').textContent = aiVoiceEnabled ? 'AI VOICE: ON' : 'AI VOICE: OFF';
+      if (aiVoiceEnabled) {
+        speakAI('AI Voice system online.');
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function narrateCurrentSlide() {
+      const slide = THESIS_SLIDES[currentSlideIndex];
+      speakAI(slide.narration);
+      showToast('AI NARRATOR', `Reading Slide 0${currentSlideIndex + 1}: ${slide.title}`, '🎙️');
+    }
+
+    // =========================================================================
+    // ADMIN PASSWORD PROTECTION (codegeas) FOR EXPORTS, PRINT & HISTORY DELETE
+    // =========================================================================
+    function requestAdminAction(actionType) {
+      pendingAdminAction = actionType;
+      const modal = document.getElementById('passwordModal');
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('passwordErrorMsg');
+      const desc = document.getElementById('passwordActionDesc');
+
+      const labels = {
+        EXPORT_EXCEL: 'Download Excel Sheet (.xls) of Thesis Slides & Permanent History',
+        EXPORT_DOCX: 'Download Word Document (.doc) of Thesis Capstone Summary & Logs',
+        EXPORT_HTML: 'Download Standalone Offline HTML Thesis Report',
+        PRINT_PAGE: 'Print Official Thesis Capstone Report & Verification Log',
+        DELETE_HISTORY: 'ADMIN ONLY: Permanently Clear Background History Records'
+      };
+
+      desc.textContent = labels[actionType] || 'Admin verification required.';
+      input.value = '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.add('hidden');
+      pendingAdminAction = null;
+    }
+
+    function submitAdminPassword(event) {
+      event.preventDefault();
+      const val = document.getElementById('adminPasswordInput').value.trim();
+      const err = document.getElementById('passwordErrorMsg');
+
+      if (val !== ADMIN_PASSWORD) {
+        err.classList.remove('hidden');
+        playAlarmSound();
+        speakAI('Access denied. Incorrect password. Only the thesis admin is authorized.');
+        logHistoryEvent('UNAUTHORIZED_ATTEMPT', `Blocked ${pendingAdminAction} due to invalid password`, 'BLOCKED');
+        return;
+      }
+
+      const action = pendingAdminAction;
+      closePasswordModal();
+      playSuccessChime();
+      speakAI('Admin password verified. Executing action.');
+
+      if (action === 'EXPORT_EXCEL') exportExcelFile();
+      else if (action === 'EXPORT_DOCX') exportWordFile();
+      else if (action === 'EXPORT_HTML') exportHtmlFile();
+      else if (action === 'PRINT_PAGE') {
+        logHistoryEvent('PRINT_REPORT', 'Printed Thesis Capstone Project 2 Report');
+        setTimeout(() => window.print(), 250);
+      } else if (action === 'DELETE_HISTORY') {
+        localStorage.removeItem(STORAGE_KEY_HISTORY);
+        renderHistoryTable();
+        showToast('ADMIN DELETE COMPLETE', 'Permanent background history cleared by Admin.', '🗑️');
+      }
+    }
+
+    function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportExcelFile() {
+      const logs = getHistoryLogs();
+      let tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head><body>
+        <h2>THESIS CAPSTONE PROJECT 2 — FACTORS INFLUENCING STUDENTS USING ILLUSTRATION AND DESIGN</h2>
+        <p>Researcher: Ian Patrick Batungbacal | Lyceum of the Philippines University - Manila</p>
+        <table border="1">
+          <tr><th>Slide #</th><th>File Name</th><th>Section Title</th><th>Summary</th><th>Verified Status</th></tr>
+          ${THESIS_SLIDES.map((s, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${s.filename}</td>
+              <td>${s.title}</td>
+              <td>${s.summary}</td>
+              <td>${verifiedSlides[i] ? 'VERIFIED' : 'PENDING'}</td>
+            </tr>
+          `).join('')}
+        </table>
+        <br/>
+        <h3>PERMANENT BACKGROUND HISTORY LOGS</h3>
+        <table border="1">
+          <tr><th>Timestamp</th><th>Action</th><th>Details</th><th>Status</th></tr>
+          ${logs.map(l => `<tr><td>${l.timestamp}</td><td>${l.actionType}</td><td>${l.details}</td><td>${l.status}</td></tr>`).join('')}
+        </table>
+        </body></html>`;
+
+      triggerFileDownload('Thesis_Capstone2_Report.xls', tableHtml, 'application/vnd.ms-excel');
+      logHistoryEvent('DOWNLOAD_EXCEL', 'Exported Thesis_Capstone2_Report.xls');
+      showToast('EXCEL EXPORTED', 'Thesis_Capstone2_Report.xls downloaded.', '📊');
+    }
+
+    function exportWordFile() {
+      const docHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+        <head><meta charset="UTF-8"></head><body>
+        <h1>FACTORS INFLUENCING STUDENTS USING ILLUSTRATION AND DESIGN</h1>
+        <p><strong>Thesis Capstone Project 2</strong> | Lyceum of the Philippines University - Manila</p>
+        <p><strong>Researcher:</strong> Ian Patrick Batungbacal</p>
+        <hr/>
+        ${THESIS_SLIDES.map((s, i) => `
+          <h2>${i + 1}. ${s.title} (${s.filename})</h2>
+          <p><em>${s.subtitle}</em></p>
+          <p>${s.summary}</p>
+          <ul>${s.bullets.map(b => `<li>${b.replace('• ', '')}</li>`).join('')}</ul>
+        `).join('')}
+        </body></html>`;
+
+      triggerFileDownload('Thesis_Capstone2_Manuscript_Summary.doc', docHtml, 'application/msword');
+      logHistoryEvent('DOWNLOAD_WORD', 'Exported Thesis_Capstone2_Manuscript_Summary.doc');
+      showToast('WORD DOC EXPORTED', 'Thesis_Capstone2_Manuscript_Summary.doc downloaded.', '📄');
+    }
+
+    function exportHtmlFile() {
+      const snapshot = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Thesis Capstone 2 Offline Snapshot</title>
+        <style>body{font-family:sans-serif;background:#0b1021;color:#e2e8f0;padding:2rem;line-height:1.6}
+        .card{border:1px solid #00f5ff;border-radius:12px;padding:1rem;margin-bottom:1rem;background:#05070f}</style></head>
+        <body><h1>FACTORS INFLUENCING STUDENTS USING ILLUSTRATION AND DESIGN</h1>
+        <p>Offline Permanent Snapshot — Generated ${new Date().toLocaleString()}</p>
+        ${THESIS_SLIDES.map((s, i) => `<div class="card"><h2>Slide ${i + 1}: ${s.title} [${s.filename}]</h2><p>${s.summary}</p></div>`).join('')}
+        </body></html>`;
+
+      triggerFileDownload('Thesis_Capstone2_Offline_Viewer.html', snapshot, 'text/html');
+      logHistoryEvent('DOWNLOAD_HTML', 'Exported Thesis_Capstone2_Offline_Viewer.html');
+      showToast('HTML EXPORTED', 'Standalone HTML report downloaded.', '🌐');
+    }
+
+    // =========================================================================
+    // ANTI-HACK / ANTI-INSPECT / ANTI-COPY PROTECTION
+    // =========================================================================
+    document.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      playAlarmSound();
+      speakAI('Right click is disabled. This thesis portal is protected by Admin security.');
+      showToast('SECURITY SHIELD', 'Right-click context menu is disabled by Admin.', '🛡️');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      // Block F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase()))
+      ) {
+        e.preventDefault();
+        playAlarmSound();
+        speakAI('Unauthorized keyboard shortcut detected. Admin only.');
+        showToast('ANTI-HACK SHIELD', 'Developer tools and source saving are restricted.', '⛔');
+      }
+    });
+
+    // =========================================================================
+    // 3D / VR INTERACTIVE STAGE & HERO PARALLAX
+    // =========================================================================
+    const hero3dCard = document.getElementById('hero3dCard');
+    if (hero3dCard) {
+      hero3dCard.addEventListener('mousemove', (e) => {
+        const rect = hero3dCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        hero3dCard.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+      });
+      hero3dCard.addEventListener('mouseleave', () => {
+        hero3dCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    function toggleVRSplitMode() {
+      const container = document.getElementById('vrStageContainer');
+      container.classList.toggle('vr-split-active');
+      playNeonClick();
+      const active = container.classList.contains('vr-split-active');
+      showToast('VR VIEWPORT MODE', active ? 'Stereoscopic VR Split View Enabled.' : 'Standard 3D Grid View Restored.', '🥽');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function showToast(title, message, icon = '🤖') {
+      const toast = document.getElementById('cyberToast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4200);
+    }
+
+    // Live Clock & Everyday Offline Auto-Save Tick
+    function startLiveClock() {
+      const updateClock = () => {
+        const now = new Date();
+        const el = document.getElementById('liveClock');
+        if (el) {
+          el.textContent = `${now.toLocaleDateString()} • ${now.toLocaleTimeString()}`;
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    // =========================================================================
+    // INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadOfflineState();
+      startLiveClock();
+      updateAllUI();
+      renderHistoryTable();
+      startSlideVerificationTimer(currentSlideIndex);
+      logHistoryEvent('SESSION_ACTIVE', 'Thesis Capstone 2 Portal loaded with Offline Auto-Save');
+    };
+  </script>
+</body>
+</html>
